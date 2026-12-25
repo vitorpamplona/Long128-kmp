@@ -74,11 +74,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14       # ARM64 (M1)
+          - os: macos-15       # ARM64
             target: macosArm64Test
             bench: MacosArm64
             needs-rosetta: false
-          - os: macos-14       # x64 via Rosetta 2 (macos-13 was retired Dec 2025)
+          - os: macos-15       # x64 via Rosetta 2 (macos-13 was retired Dec 2025)
             target: macosX64Test
             bench: MacosX64
             needs-rosetta: true
