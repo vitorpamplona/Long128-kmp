@@ -120,8 +120,9 @@ fi
 
 # Claim: int128_multiply_high_unsigned uses a single mul instruction
 # Match standalone 'mul' (excluding 'imul'): a non-letter must precede 'mul'.
+# 'mulx' is the same multiply, which gcc picks when it targets x86-64-v3 (BMI2).
 UNSIGNED_MUL=$(extract_func int128_multiply_high_unsigned)
-if echo "$UNSIGNED_MUL" | grep -qE '[^a-zA-Z]mul[[:space:]]'; then
+if echo "$UNSIGNED_MUL" | grep -qE '[^a-zA-Z]mulx?[[:space:]]'; then
     pass "int128_multiply_high_unsigned → single 'mul' instruction (128-bit unsigned multiply)"
 else
     fail "int128_multiply_high_unsigned does not use mul"
@@ -144,7 +145,7 @@ if echo "$FULL_MUL" | grep -q "call\|loop\|jmp"; then
 else
     pass "int128_mul → straight-line code (no loops, no function calls)"
 fi
-if echo "$FULL_MUL" | grep -qE '[^a-zA-Z]mul[[:space:]]'; then
+if echo "$FULL_MUL" | grep -qE '[^a-zA-Z]mulx?[[:space:]]'; then
     pass "int128_mul uses hardware 'mul' instruction"
 else
     fail "int128_mul does not use hardware mul"
